@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  output: "export",
+
   images: {
+    unoptimized: true,
     remotePatterns: [
       {
         protocol: "https",
@@ -18,15 +21,18 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  async redirects() {
-    return [
-      {
-        source: "/product/:slug",
-        destination: "/products/:slug",
-        permanent: true,
-      },
-    ];
-  },
+
+  // OLD IMPLEMENTATION - Kept for reference (incompatible with `output: "export"`).
+  // Moved to Cloudflare Pages `public/_redirects`: `/product/:slug /products/:slug 301`
+  // async redirects() {
+  //   return [
+  //     {
+  //       source: "/product/:slug",
+  //       destination: "/products/:slug",
+  //       permanent: true,
+  //     },
+  //   ];
+  // },
 };
 
 export default nextConfig;
